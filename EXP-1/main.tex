@@ -1,0 +1,135 @@
+% GA-SUM-02 - EXP-1 Exposicion del primer corte (ISR-401, UTEQ)
+% Equipo CNRV. Compilar con pdflatex + bibtex (ver README.md en la raiz del repositorio).
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+
+% Colores UTEQ
+\definecolor{uteqgreen}{RGB}{11,122,59}
+\setbeamercolor{frametitle}{fg=white,bg=uteqgreen}
+\setbeamercolor{title}{fg=uteqgreen}
+\setbeamercolor{structure}{fg=uteqgreen}
+\setbeamercolor{block title}{fg=white,bg=uteqgreen}
+\setbeamercolor{block body}{bg=uteqgreen!8}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{gray} GA-SUM-02 EXP-1 \textperiodcentered{} Equipo CNRV \quad \insertframenumber/\inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+
+% Marca de contenido pendiente (se elimina antes de la entrega final)
+\newcommand{\pendiente}[1]{{\color{red}[Pendiente: #1]}}
+% Quien expone cada parte
+\newcommand{\expone}[1]{\vfill\hfill{\footnotesize\color{gray}Expone: #1}}
+
+\title{Herramientas automatizadas de apoyo a la Ingenier\'ia de Requisitos: Jira e IA generativa (ChatGPT)}
+\subtitle{Demostraci\'on aplicada al caso NEXORA}
+\author{Cede\~no \'Avila Winston Dami\'an \textperiodcentered{} Naranjo Alfonzo Anthony Alexander\\Rochina Rochina Freddy David \textperiodcentered{} V\'elez Vinces Jostin Gustavo}
+\institute{Ingenier\'ia de Requerimientos (ISR-401) \textperiodcentered{} 4.\textsuperscript{o} nivel, paralelo B\\Universidad T\'ecnica Estatal de Quevedo}
+\date{Diciembre de 2026}
+
+\begin{document}
+
+% ------------------------------------------------------------------ 1
+\begin{frame}[plain]
+  \centering
+  \IfFileExists{figuras/logo_uteq.png}{\includegraphics[width=0.75\textwidth]{figuras/logo_uteq.png}\par\vspace{0.4em}}{}
+  {\large\bfseries\color{uteqgreen}\inserttitle\par}
+  \vspace{0.3em}
+  {\normalsize\insertsubtitle\par}
+  \vspace{0.6em}
+  {\footnotesize\insertauthor\par}
+  \vspace{0.4em}
+  {\scriptsize\insertinstitute\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 2
+\begin{frame}{El caso de pr\'actica: NEXORA}
+  \pendiente{qu\'e es NEXORA, qui\'enes son sus partes interesadas y qu\'e material de elicitaci\'on usamos en las demostraciones (notas anonimizadas de entrevista).}
+  \expone{V\'elez}
+\end{frame}
+
+% ------------------------------------------------------------------ 3-6 Jira
+\section{Jira}
+\begin{frame}{Jira: qu\'e es y qu\'e actividad de la IR apoya}
+  \pendiente{definici\'on, versi\'on usada y su lugar en la gesti\'on de requisitos~\cite{ireb2026,swebok2024}.}
+  \expone{Rochina}
+\end{frame}
+
+\begin{frame}{Jira: cu\'ando usarlo y pasos de aplicaci\'on}
+  \pendiente{en qu\'e situaci\'on conviene y los pasos para registrar y priorizar requisitos~\cite{pohl2025,wiegers2013}.}
+  \expone{Rochina}
+\end{frame}
+
+\begin{frame}{Demostraci\'on: requisitos de NEXORA en Jira}
+  \pendiente{captura del tablero con herramienta, versi\'on y fecha; qu\'e se registr\'o y de d\'onde sali\'o cada requisito.}
+  \expone{Cede\~no}
+\end{frame}
+
+\begin{frame}{Jira: ventajas, limitaciones y cu\'ando no usarlo}
+  \pendiente{ventajas, limitaciones y comparaci\'on con al menos otra alternativa (por ejemplo, Enterprise Architect o una hoja de c\'alculo).}
+  \expone{Cede\~no}
+\end{frame}
+
+% ------------------------------------------------------------------ 7-11 IA generativa
+\section{IA generativa}
+\begin{frame}{IA generativa (ChatGPT): qu\'e es y qu\'e puede hacer en la elicitaci\'on}
+  \pendiente{definici\'on, versi\'on usada y capacidades documentadas~\cite{cheng2026,stein2026}.}
+  \expone{Naranjo}
+\end{frame}
+
+\begin{frame}{ChatGPT: cu\'ando usarlo y pasos de aplicaci\'on}
+  \pendiente{en qu\'e situaci\'on conviene, qu\'e tipo de conocimiento ayuda a elicitar y los pasos.}
+  \expone{Naranjo}
+\end{frame}
+
+\begin{frame}{Demostraci\'on: de las notas de entrevista a requisitos candidatos}
+  \pendiente{entrada (notas anonimizadas Nexora-01), instrucci\'on usada y salida, con captura que indique herramienta, versi\'on y fecha.}
+  \expone{V\'elez}
+\end{frame}
+
+\begin{frame}{C\'omo verificamos la salida}
+  \pendiente{qu\'e requisitos s\'i se respaldan en las notas, cu\'ales invent\'o la herramienta y qu\'e corregimos.}
+  \expone{V\'elez}
+\end{frame}
+
+\begin{frame}{Riesgos y l\'imites documentados de la IA generativa}
+  \pendiente{alucinaciones, reproducibilidad, trazabilidad y datos personales~\cite{cheng2026,stein2026,lopdp2021}; cu\'ando no conviene usarla.}
+  \expone{V\'elez}
+\end{frame}
+
+% ------------------------------------------------------------------ 12
+\section{Comparaci\'on}
+\begin{frame}{Jira y ChatGPT frente a frente, y qu\'e usar\'iamos en NEXORA}
+  \pendiente{comparaci\'on por criterios y conclusi\'on sustentada en lo que obtuvimos en las demostraciones.}
+  \expone{V\'elez}
+\end{frame}
+
+% ------------------------------------------------------------------ 13
+\begin{frame}{Declaraci\'on de uso de IA}
+  \pendiente{herramientas de IA usadas como apoyo para preparar la exposici\'on, versi\'on, prop\'osito y c\'omo se verific\'o.}
+\end{frame}
+
+% ------------------------------------------------------------------ 14
+\begin{frame}[allowframebreaks]{Referencias}
+  \scriptsize
+  \bibliographystyle{IEEEtran}
+  \bibliography{referencias}
+\end{frame}
+
+\end{document}
