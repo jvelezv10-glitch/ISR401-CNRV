@@ -1,11 +1,39 @@
 % Responsable: Rochina
 
 \begin{frame}{Jira: qu\'e es y qu\'e actividad de la IR apoya}
-  \pendiente{definici\'on, versi\'on y su lugar en la gesti\'on de requisitos~\cite{ireb2026,swebok2024}.}
+  \begin{itemize}
+    \item Herramienta de Atlassian para planificar, organizar y seguir el trabajo de un proyecto~\cite{atlassian2026}.
+    \item Se crean tareas (incidencias), se asigna cada una a una persona y se ve en qu\'e estado va: por hacer, en progreso o terminada.
+    \item En la IR apoya la \textbf{gesti\'on de requisitos}: guardar cada requisito con su prioridad, su estado y de d\'onde sali\'o~\cite{ireb2026,pohl2025,swebok2024}.
+    \item No elicita requisitos: trabaja con los que ya se obtuvieron.
+    \item En NEXORA lo usamos para tener el \emph{backlog} con los requisitos que salieron de la entrevista Nexora-01.
+  \end{itemize}
   \expone{Rochina}
 \end{frame}
 
 \begin{frame}{Jira: cu\'ando usarlo y pasos}
-  \pendiente{cu\'ando conviene y pasos para registrar y priorizar requisitos~\cite{pohl2025,wiegers2013}.}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \textbf{Cu\'ando conviene} {\footnotesize(criterio del equipo)}
+    \begin{itemize}
+      \item Equipos de unas 4 personas o m\'as.
+      \item M\'as de 30 o 40 requisitos que seguir.
+      \item Proyectos de varios meses o que trabajan por \emph{sprints}.
+    \end{itemize}
+    \vspace{0.3em}
+    \textbf{Cu\'ando no vale la pena}
+    \begin{itemize}
+      \item 1 o 2 personas y pocas tareas: configurarlo toma m\'as tiempo del que ahorra; alcanza con Trello o una hoja de c\'alculo.
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{Pasos que seguimos}
+    \begin{enumerate}
+      \item Crear el proyecto con un tablero Kanban.
+      \item Definir las columnas (\emph{Por hacer}, \emph{En revisi\'on}, \emph{Aprobado}).
+      \item Registrar cada requisito como una incidencia, con su fuente.
+      \item Asignar prioridad y etiqueta (funcional o no funcional).
+      \item Mover cada incidencia seg\'un el resultado de la verificaci\'on.
+    \end{enumerate}
+  \end{columns}
   \expone{Rochina}
 \end{frame}
