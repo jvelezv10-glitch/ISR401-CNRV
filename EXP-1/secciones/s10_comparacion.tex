@@ -1,6 +1,35 @@
 % Responsable: Velez
 
 \begin{frame}{Jira y ChatGPT frente a frente}
-  \pendiente{comparaci\'on por criterios y qu\'e usar\'iamos en NEXORA.}
-  \expone{V\'elez}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.355\textwidth}>{\raggedright\arraybackslash}p{0.355\textwidth}@{}}
+    \toprule
+    \textbf{Criterio} & \textbf{Jira} & \textbf{ChatGPT} \\
+    \midrule
+    Actividad de la IR & Gesti\'on de requisitos & Elicitaci\'on y an\'alisis \\
+    Madurez & Producto comercial en uso por equipos de software~\cite{atlassian2026} & M\'as del 90\,\% de los estudios en etapa temprana~\cite{cheng2026} \\
+    Costo & Plan gratuito (lo usamos) & Plan gratuito (lo usamos) \\
+    Curva de aprendizaje & Crear cuenta y configurar el tablero & Inmediata, pero cada salida se verifica \\
+    Tratamiento de datos & Los requisitos quedan en la nube de Atlassian & El texto se env\'ia a OpenAI: solo datos anonimizados \\
+    Riesgo principal & Sobrecarga para equipos peque\~nos & Citas y requisitos inventados \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Recomendaci\'on para NEXORA}
+  \begin{block}{Qu\'e recomendamos}
+    ChatGPT para ordenar las notas de las entrevistas, siempre verificando cada salida, y una hoja de c\'alculo para gestionar los requisitos.
+  \end{block}
+  \vspace{0.3em}
+  \textbf{Por qu\'e}
+  \begin{itemize}
+    \item Somos 2 personas con 10 requisitos: Jira toma m\'as tiempo del que ahorra.
+    \item La fuente principal son entrevistas, y cada requisito se tiene que revisar a mano contra las notas.
+  \end{itemize}
+  \textbf{Riesgo y mitigaci\'on}
+  \begin{itemize}
+    \item Que ChatGPT invente una fuente: cada requisito lleva la pregunta de la que sale y se revisa contra las notas.
+    \item Cuando el proyecto crezca en personas y requisitos, pasar a Jira.
+  \end{itemize}
 \end{frame}

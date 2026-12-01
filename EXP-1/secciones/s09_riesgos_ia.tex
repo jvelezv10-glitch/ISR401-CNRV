@@ -1,6 +1,25 @@
 % Responsable: Velez
 
 \begin{frame}{Riesgos y l\'imites de la IA generativa}
-  \pendiente{lo que vimos en la demo frente a lo documentado~\cite{cheng2026,stein2026,lopdp2021}; cu\'ando no usarla.}
-  \expone{V\'elez}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{Lo que vimos en la demo}
+    \begin{itemize}
+      \item 3 de 10 requisitos citaban preguntas que no los respaldan.
+      \item 1 requisito estaba fuera del alcance de NEXORA.
+      \item 1 requisito no se pod\'ia medir.
+      \item Con otra ejecuci\'on la salida puede cambiar: por eso guardamos la instrucci\'on y la respuesta.
+    \end{itemize}
+    \column{0.48\textwidth}
+    \textbf{Lo que dice la literatura}~\cite{cheng2026}
+    \begin{itemize}
+      \item En 238 estudios, los problemas m\'as citados son la reproducibilidad (66{,}8\,\%), las alucinaciones (63{,}4\,\%) y la interpretabilidad (57{,}1\,\%).
+      \item M\'as del 90\,\% de las propuestas est\'an en etapa temprana.
+    \end{itemize}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{block}{Datos personales}
+    \footnotesize
+    A ChatGPT solo le dimos notas ya anonimizadas. Audios y consentimientos firmados no pasan por ninguna herramienta de IA~\cite{lopdp2021}.
+  \end{block}
 \end{frame}

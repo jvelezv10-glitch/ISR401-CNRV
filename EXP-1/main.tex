@@ -13,31 +13,65 @@
 \usepackage{xcolor}
 \usepackage{url}
 
+\usepackage{tikz}
+
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{bibliography item}[text]
 
 % Colores UTEQ
 \definecolor{uteqgreen}{RGB}{11,122,59}
-\setbeamercolor{frametitle}{fg=white,bg=uteqgreen}
+\definecolor{uteqdark}{RGB}{7,82,40}
+\definecolor{uteqgold}{RGB}{196,148,42}
+\definecolor{fondo}{RGB}{247,249,248}
+\setbeamercolor{background canvas}{bg=fondo}
+\setbeamercolor{normal text}{fg=black!85}
 \setbeamercolor{title}{fg=uteqgreen}
 \setbeamercolor{structure}{fg=uteqgreen}
+\setbeamercolor{alerted text}{fg=uteqgold!90!black}
 \setbeamercolor{block title}{fg=white,bg=uteqgreen}
-\setbeamercolor{block body}{bg=uteqgreen!8}
+\setbeamercolor{block body}{bg=white}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+
+% Vinetas
+\setbeamertemplate{itemize item}{\color{uteqgreen}\small$\blacksquare$}
+\setbeamertemplate{itemize subitem}{\color{uteqgold}\footnotesize$\blacktriangleright$}
+\setbeamertemplate{enumerate item}{%
+  \tikz[baseline=(n.base)]\node[circle,fill=uteqgreen,text=white,inner sep=1.2pt,font=\scriptsize\bfseries](n){\insertenumlabel};}
+
+% Barra de titulo: verde con linea dorada y marca del equipo a la derecha
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em]{frametitle}
-    \usebeamerfont{frametitle}\insertframetitle
-  \end{beamercolorbox}}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[uteqgreen] (current page.north west) rectangle ([yshift=-1.05cm]current page.north east);
+    \fill[uteqgold] ([yshift=-1.05cm]current page.north west) rectangle ([yshift=-1.12cm]current page.north east);
+    \node[anchor=west,text=white,font=\large\bfseries,text width=0.82\paperwidth]
+      at ([xshift=0.45cm,yshift=-0.53cm]current page.north west) {\insertframetitle};
+    \node[anchor=east,text=white!80,font=\tiny\bfseries]
+      at ([xshift=-0.4cm,yshift=-0.53cm]current page.north east) {CNRV};
+  \end{tikzpicture}
+  \vspace{0.95cm}}
+
+% Pie: franja verde oscuro con curso, tema y numero
 \setbeamertemplate{footline}{%
-  \hfill{\scriptsize\color{gray} GA-SUM-02 EXP-1 \textperiodcentered{} Equipo CNRV \quad \insertframenumber/\inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[uteqdark] (current page.south west) rectangle ([yshift=0.42cm]current page.south east);
+    \node[anchor=west,text=white,font=\tiny] at ([xshift=0.45cm,yshift=0.21cm]current page.south west)
+      {ISR-401 \textperiodcentered{} UTEQ \textperiodcentered{} Equipo CNRV};
+    \node[text=white!85,font=\tiny] at ([yshift=0.21cm]current page.south)
+      {Jira y ChatGPT aplicados a NEXORA};
+    \node[anchor=east,text=uteqgold!60!white,font=\tiny\bfseries] at ([xshift=-0.45cm,yshift=0.21cm]current page.south east)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}%
+  \rule{0pt}{0.5cm}}
 
 % Marca de contenido pendiente (se elimina antes de la entrega final)
 \newcommand{\pendiente}[1]{{\color{red}[Pendiente: #1]}}
-% Quien expone cada parte
-\newcommand{\expone}[1]{\vfill\hfill{\footnotesize\color{gray}Expone: #1}}
+% Quien expone cada parte (solo como nota en el codigo; no se muestra)
+\newcommand{\expone}[1]{}
 
-\title{Herramientas automatizadas de apoyo a la Ingenier\'ia de Requisitos: Jira e IA generativa (ChatGPT)}
+\title{Herramientas automatizadas de apoyo\\ a la Ingenier\'ia de Requisitos: Jira y ChatGPT}
 \subtitle{Demostraci\'on aplicada al caso NEXORA}
 \author{Cede\~no \'Avila Winston Dami\'an \textperiodcentered{} Naranjo Alfonzo Anthony Alexander\\Rochina Rochina Freddy David \textperiodcentered{} V\'elez Vinces Jostin Gustavo}
 \institute{Ingenier\'ia de Requerimientos (ISR-401) \textperiodcentered{} 4.\textsuperscript{o} nivel, paralelo B\\Universidad T\'ecnica Estatal de Quevedo}
@@ -47,34 +81,55 @@
 
 % ------------------------------------------------------------------ 1
 \begin{frame}[plain]
-  \centering
-  \IfFileExists{figuras/logo_uteq.png}{\includegraphics[width=0.75\textwidth]{figuras/logo_uteq.png}\par\vspace{0.4em}}{}
-  {\large\bfseries\color{uteqgreen}\inserttitle\par}
-  \vspace{0.3em}
-  {\normalsize\insertsubtitle\par}
-  \vspace{0.6em}
-  {\footnotesize\insertauthor\par}
-  \vspace{0.4em}
-  {\scriptsize\insertinstitute\par}
+  \begin{tikzpicture}[remember picture,overlay]
+    % fondo blanco arriba con el logo
+    \fill[white] (current page.north west) rectangle ([yshift=-2.55cm]current page.north east);
+    \node at ([yshift=-1.25cm]current page.north) {\includegraphics[width=0.62\paperwidth]{figuras/logo_uteq.png}};
+    % franja verde con el titulo
+    \fill[uteqgreen] ([yshift=-2.55cm]current page.north west) rectangle ([yshift=-5.35cm]current page.north east);
+    \fill[uteqgold] ([yshift=-5.35cm]current page.north west) rectangle ([yshift=-5.45cm]current page.north east);
+    \node[text=white,font=\large\bfseries,align=center,text width=0.86\paperwidth]
+      at ([yshift=-3.65cm]current page.north) {\inserttitle};
+    \node[text=uteqgold!35!white,font=\normalsize,align=center]
+      at ([yshift=-4.8cm]current page.north) {\insertsubtitle};
+    % integrantes y datos
+    \node[text=black!80,font=\footnotesize,align=center,text width=0.9\paperwidth]
+      at ([yshift=-6.25cm]current page.north) {\insertauthor};
+    \node[text=black!60,font=\scriptsize,align=center]
+      at ([yshift=-7.25cm]current page.north) {\insertinstitute\\[2pt]GA-SUM-02 (EXP-1) \textperiodcentered{} \insertdate};
+    \fill[uteqdark] (current page.south west) rectangle ([yshift=0.2cm]current page.south east);
+  \end{tikzpicture}
 \end{frame}
 
-% Diapositivas por parte (cada archivo indica su responsable)
-\input{secciones/s01_nexora}
-\input{secciones/s02_jira}
+% Diapositivas en el orden de exposicion (cada archivo indica su responsable)
+% Naranjo: IA generativa
 \input{secciones/s03_chatgpt}
+% Velez: caso NEXORA, demos 1 y 2, riesgos
+\input{secciones/s01_nexora}
 \input{secciones/s04_demo_generar}
 \input{secciones/s05_demo_verificar}
+\input{secciones/s09_riesgos_ia}
+% Rochina: Jira y demo 3
+\input{secciones/s02_jira}
 \input{secciones/s06_demo_registrar}
+% Cedeno: demo 4 y evaluacion de Jira
 \input{secciones/s07_demo_gestionar}
 \input{secciones/s08_jira_evaluacion}
-\input{secciones/s09_riesgos_ia}
+% Velez: comparacion y declaracion de IA
 \input{secciones/s10_comparacion}
 \input{secciones/s11_declaracion_ia}
 
-\begin{frame}[allowframebreaks]{Referencias}
+\begin{frame}{Referencias}
+  \vspace{-0.4em}
   \scriptsize
   \bibliographystyle{IEEEtran}
   \bibliography{referencias}
+  \vfill
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[uteqgreen] ([yshift=0.42cm]current page.south west) rectangle ([yshift=1.25cm]current page.south east);
+    \fill[uteqgold] ([yshift=1.25cm]current page.south west) rectangle ([yshift=1.31cm]current page.south east);
+    \node[text=white,font=\large\bfseries] at ([yshift=0.84cm]current page.south) {¡Gracias por su atenci\'on!};
+  \end{tikzpicture}
 \end{frame}
 
 \end{document}
