@@ -1,6 +1,21 @@
 % Responsable: Naranjo
 
+% Responsable: Naranjo
+
 \begin{frame}{Demo 2: verificaci\'on de la salida}
-  \pendiente{qu\'e requisitos respalda la entrevista y qu\'e corregimos.}
+  \footnotesize
+  Revisamos cada requisito contra lo que dijo el participante (\texttt{demo/verificacion.md}).\\[0.5em]
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{0.22\textwidth}p{0.17\textwidth}p{0.53\textwidth}@{}}
+    \toprule
+    \textbf{Resultado} & \textbf{Requisitos} & \textbf{Qu\'e encontramos} \\
+    \midrule
+    Correctos & RC-01, 03, 05, 06, 09 & La entrevista los respalda. \\
+    Cita mal puesta & RC-02, RC-04 & Citaban P15, que no habla de eso. \\
+    Fuente falsa & RC-08 & ``Medios de contacto'' estaba en la pregunta, no en la respuesta. \\
+    Fuera del alcance & RC-07 & El alcance de NEXORA no incluye rese\~nas. \\
+    No verificable & RC-10 & ``F\'acil de usar'' no se puede medir. \\
+    \bottomrule
+  \end{tabular}
   \expone{Naranjo}
 \end{frame}
