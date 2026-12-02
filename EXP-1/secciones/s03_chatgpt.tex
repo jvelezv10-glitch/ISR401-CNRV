@@ -1,11 +1,43 @@
 % Responsable: Naranjo
 
 \begin{frame}{IA generativa (ChatGPT): qu\'e es y qu\'e puede hacer}
-  \pendiente{definici\'on, versi\'on y capacidades en la elicitaci\'on~\cite{cheng2026,stein2026}.}
+  \begin{itemize}
+    \item Asistente de IA generativa de OpenAI: responde y escribe texto a partir de lo que se le pide. Usamos el modelo 6 en la aplicaci\'on de escritorio.
+    \item Ayuda a avanzar m\'as r\'apido, pero se equivoca y a veces inventa.
+    \item En la elicitaci\'on puede:
+      \begin{itemize}
+        \item preparar preguntas de entrevista o encuesta y detectar preguntas mal planteadas (dos preguntas en una);
+        \item ordenar las notas de una entrevista;
+        \item sacar un primer borrador de requisitos.
+      \end{itemize}
+    \item En una revisi\'on de 238 estudios, la elicitaci\'on es la segunda fase de la IR m\'as estudiada con IA generativa (22{,}1\,\%), despu\'es del an\'alisis (30{,}0\,\%)~\cite{cheng2026}.
+  \end{itemize}
   \expone{Naranjo}
 \end{frame}
 
 \begin{frame}{ChatGPT: cu\'ando usarlo y pasos}
-  \pendiente{cu\'ando conviene, qu\'e conocimiento ayuda a elicitar y pasos.}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \textbf{Cu\'ando conviene}
+    \begin{itemize}
+      \item Para preparar instrumentos y ordenar lo que ya se recogi\'o.
+      \item Cuando una persona puede revisar cada salida contra la fuente.
+    \end{itemize}
+    \vspace{0.3em}
+    \textbf{Cu\'ando no}
+    \begin{itemize}
+      \item Para reemplazar la conversaci\'on con los usuarios: lo que ellos dicen lo escuchamos nosotros.
+      \item Con datos personales sin anonimizar~\cite{lopdp2021}.
+    \end{itemize}
+    \column{0.5\textwidth}
+    \textbf{Pasos que seguimos}
+    \begin{enumerate}
+      \item Usar solo notas ya anonimizadas.
+      \item Dar contexto del sistema y pedir un formato (c\'odigo, tipo y pregunta de origen).
+      \item Guardar la instrucci\'on y la salida.
+      \item Verificar cada requisito contra la entrevista.
+      \item Corregir o descartar lo que no se sostiene.
+    \end{enumerate}
+  \end{columns}
   \expone{Naranjo}
 \end{frame}
